@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stock AI Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup" aria-label="Stock AI Dashboard">
+          <div class="brand-mark" aria-hidden="true">SA</div>
+          <div>
+            <h1>Stock AI Dashboard</h1>
+            <p id="market-status">Connecting to market data</p>
+          </div>
+        </div>
+
+        <form id="add-stock-form" class="symbol-search" autocomplete="off">
+          <div class="search-field">
+            <input id="symbol-input" type="search" name="symbol" spellcheck="false" placeholder="Add ticker" aria-label="Add ticker">
+            <div id="search-results" class="search-results" role="listbox" aria-label="Ticker matches"></div>
+          </div>
+          <button class="icon-button primary" type="submit" aria-label="Add stock">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </form>
+
+        <div class="topbar-actions">
+          <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh prices">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v6h-6"/></svg>
+          </button>
+          <button id="notification-button" class="icon-button" type="button" aria-label="Enable browser alerts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 7h18s-3 0-3-7M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="metric-strip" aria-label="Dashboard summary">
+          <article class="metric-block">
+            <span class="metric-label">Tracked</span>
+            <strong id="metric-tracked">0</strong>
+          </article>
+          <article class="metric-block">
+            <span class="metric-label">Buy Signals</span>
+            <strong id="metric-buy">0</strong>
+          </article>
+          <article class="metric-block">
+            <span class="metric-label">Sell Signals</span>
+            <strong id="metric-sell">0</strong>
+          </article>
+          <article class="metric-block">
+            <span class="metric-label">Avg Confidence</span>
+            <strong id="metric-confidence">--</strong>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <aside class="panel watchlist-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Watchlist</h2>
+                <p id="refresh-countdown">Next refresh in 15s</p>
+              </div>
+              <div id="feed-badge" class="feed-badge">Live</div>
+            </div>
+            <div id="watchlist" class="watchlist" aria-live="polite"></div>
+          </aside>
+
+          <section class="workspace">
+            <section class="panel chart-panel">
+              <div class="panel-heading chart-heading">
+                <div>
+                  <h2 id="selected-title">Select a stock</h2>
+                  <p id="selected-subtitle">Waiting for quotes</p>
+                </div>
+                <div class="segmented-control" aria-label="Chart range">
+                  <button id="range-intraday" class="active" type="button" data-range="intraday">1D</button>
+                  <button id="range-history" type="button" data-range="history">6M</button>
+                </div>
+              </div>
+              <div id="chart" class="chart" aria-label="Price chart"></div>
+            </section>
+
+            <section class="panel insight-panel">
+              <div id="recommendation" class="recommendation"></div>
+              <div id="indicator-grid" class="indicator-grid"></div>
+            </section>
+          </section>
+
+          <aside class="panel alerts-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>AI Alerts</h2>
+                <p id="alert-status">Balanced sensitivity</p>
+              </div>
+              <button id="clear-alerts-button" class="icon-button compact" type="button" aria-label="Clear alerts">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M9 10v8M15 10v8M5 6l1 15h12l1-15"/></svg>
+              </button>
+            </div>
+
+            <div class="control-row">
+              <label for="sensitivity-select">Sensitivity</label>
+              <select id="sensitivity-select">
+                <option value="conservative">Conservative</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="aggressive">Aggressive</option>
+              </select>
+            </div>
+
+            <form id="price-alert-form" class="price-alert-form">
+              <div class="control-row">
+                <label for="alert-symbol">Symbol</label>
+                <select id="alert-symbol"></select>
+              </div>
+              <div class="price-rule-row">
+                <select id="alert-direction" aria-label="Alert direction">
+                  <option value="above">Above</option>
+                  <option value="below">Below</option>
+                </select>
+                <input id="alert-price" type="number" min="0" step="0.01" placeholder="Price" aria-label="Alert price">
+                <button class="text-button" type="submit">Add</button>
+              </div>
+            </form>
+
+            <div id="price-rules" class="price-rules"></div>
+            <div id="alert-feed" class="alert-feed" aria-live="polite"></div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        Market data is provided by Yahoo Finance when available. Signals are educational analysis, not financial advice.
+      </footer>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
